@@ -1,250 +1,168 @@
-# RafikiUDSM : AI-Powered Virtual Assistant for University of Dar es Salaam Students
+# RafikiUDSM
+
+**An AI Assistant for Student Academic and Administrative Support at the
+University of Dar es Salaam (UDSM).**
+
+RafikiUDSM is a web-based AI assistant designed to help University of
+Dar es Salaam students access academic and administrative information
+through a conversational interface. Students can ask questions in
+natural language and receive relevant responses grounded in collected
+official university information.
+
+## Problem Statement
+
+UDSM students frequently need information about admission procedures,
+registration, examination regulations, academic requirements,
+accommodation, and other student support services. Finding this
+information may require searching multiple university documents,
+websites, and notice boards or visiting administrative offices.
+
+Students also commonly rely on classmates, continuing students, and
+informal social media or WhatsApp groups for quick answers. Although
+these channels are convenient, they can result in misinformation,
+misunderstandings, and inconsistent interpretations of university
+procedures.
 
-# 1. Project Overview
+RafikiUDSM aims to provide a more accessible and reliable way to obtain
+student-support information by using an AI-powered conversational
+platform grounded in official UDSM information sources.
 
-**RafikiUDSM** is a web-based intelligent virtual assistant designed to provide academic and administrative support to students of the University of Dar es Salaam (UDSM). The system utilizes Artificial Intelligence (AI), Natural Language Processing (NLP), and Retrieval-Augmented Generation (RAG) techniques to enable students to interact with the platform using natural language and receive accurate, timely, and context-aware responses.
+## Project Objectives
 
-The system assists students by answering frequently asked questions related to:
+1.  Identify students' academic and administrative information needs and
+    develop a centralized collection of UDSM information sources. This
+    will involve student surveys and interviews, identifying frequently
+    asked questions, and collecting relevant documents such as the UDSM
+    Prospectus, Almanac, policies, regulations, and support information.
+2.  Design and develop a web-based AI assistant that uses Natural
+    Language Processing (NLP) and Retrieval-Augmented Generation (RAG)
+    to respond to students' academic and administrative inquiries. The
+    system will also provide relevant official URLs, email addresses,
+    contacts, and office-location information.
+3.  Test and evaluate the developed system in terms of functionality,
+    response accuracy, and effectiveness in addressing students'
+    information needs through User Acceptance Testing (UAT).
 
-* Admissions and registration procedures
-* Course registration and academic records
-* Academic regulations
-* Examination requirements and procedures
-* Graduation requirements
-* Accommodation services
-* Student support services
-* University contacts and office information
+## Project Scope
 
-In addition to answering questions, RafikiUDSM directs users to official university resources including:
+The initial implementation focuses on students of the University of Dar
+es Salaam and covers information about:
+
+-   Admission procedures
+-   Student and course registration
+-   Academic regulations
+-   Examination regulations and procedures
+-   Graduation requirements
+-   Accommodation services
+-   Other student support services
 
-* Official websites
-* Email addresses
-* Telephone contacts
-* Office locations
-* Support service centers
+The chatbot will accept natural-language questions and retrieve relevant
+information from the collected university knowledge base before
+generating responses. Where available, responses will include supporting
+official website links, email contacts, telephone contacts, and office
+locations.
 
-Where feasible, location services may be integrated to help students identify the physical locations of university offices and service centers.
+### Limitations
 
-Unlike traditional information systems that require users to manually search through websites, documents, and notices, RafikiUDSM provides a conversational interface that enables students to obtain information quickly and conveniently.
+RafikiUDSM will provide information and guidance; it will not perform
+official university administrative transactions. In particular, it will
+not:
 
----
+-   Process student admissions.
+-   Register students or courses.
+-   Process fee payments.
+-   Modify examination results or student records.
+-   Approve applications or make official decisions about admission,
+    graduation, or eligibility for university services.
+-   Guarantee real-time updates from university information systems. The
+    accuracy and currency of information will depend on the availability
+    and collection of updated official documents and sources.
 
-# 2. Problem Statement
+The initial implementation will serve UDSM students and will not cover
+other universities or higher-learning institutions.
 
-Students at the University of Dar es Salaam frequently require information regarding:
+## Proposed Technology Stack
 
-* Admission procedures
-* Registration processes
-* Examination regulations
-* Academic requirements
-* Accommodation services
-* Student support services
+### Frontend
 
-Accessing such information often requires navigating multiple university websites, documents, notice boards, or visiting administrative offices physically. This process can be time-consuming, inconvenient, and inefficient.
+-   Laravel
+-   CSS
+-   JavaScript
+-   Bootstrap
 
-Many students rely on fellow students, social media groups, and informal communication channels to obtain information. While these sources may provide quick responses, they may also result in misinformation, misunderstandings, and inconsistent interpretations of university regulations and procedures.
+### Backend
 
-Although the University provides information through official websites and documents, there is currently no intelligent and interactive platform that allows students to obtain personalized answers to their inquiries in a simple conversational manner.
+-   Python
+-   FastAPI
 
-Therefore, there is a need for an AI-powered virtual assistant capable of providing accurate, timely, and reliable responses based on official university information sources while directing users to the appropriate offices, contacts, and resources whenever necessary.
+### Database
 
----
+-   PostgreSQL
 
-# 3. Objectives
+### AI and Information Retrieval
 
-## 3.1 General Objective
+-   OpenAI API or DeepSeek API for language-model capabilities
+-   Retrieval-Augmented Generation (RAG) for retrieving relevant
+    information from the collected university sources and providing
+    context for response generation
 
-To design and develop an AI-powered web-based virtual assistant that provides accurate academic and administrative support information to students of the University of Dar es Salaam.
+### API Testing
 
-## 3.2 Specific Objectives
+-   Postman for testing backend endpoints and verifying requests and
+    responses
 
-1. Identify common academic and administrative inquiries frequently asked by UDSM students.
-2. Develop a centralized knowledge base containing official university regulations, procedures, policies, and support information.
-3. Design and implement a web-based AI virtual assistant capable of responding to student queries using natural language.
-4. Integrate support resources such as official links, email contacts, telephone numbers, and office location information into the system.
-5. Evaluate the usability, effectiveness, and accuracy of the developed system in supporting students' information needs.
+## Project Methodology
 
----
+The project will adopt the **Agile Software Development Methodology**,
+using iterative and incremental development, continuous testing, and
+feedback.
 
-# 4. Scope of the Project
+### 1. Requirements Gathering and Analysis
 
-The project focuses on developing a web-based virtual assistant that supports academic and administrative inquiries for students of the University of Dar es Salaam.
+Questionnaires, Google Forms, surveys, and interviews will be used to
+identify students' frequently asked questions and challenges in
+accessing university information. Relevant official university
+documents, regulations, policies, notices, and website information will
+also be collected and analyzed.
 
-The system will provide information related to:
+### 2. System Design
 
-* Admissions and registration procedures
-* Course registration and academic records
-* Examination regulations and result-related information
-* Graduation requirements
-* Accommodation and student welfare services
-* University offices, contacts, and support services
-* Frequently asked questions from students
+This phase will cover the system architecture, database structure, and
+user-interface/user-experience design. The design will define how the
+frontend, backend, RAG components, and AI API will interact. Entity
+Relationship Diagrams (ERDs), database schemas, workflows, and interface
+designs will guide implementation.
 
-## Limitations
+### 3. System Development and Implementation
 
-The system will **not** perform administrative transactions such as:
+The web application will be developed using the proposed technology
+stack. An appropriate language-model API will provide AI capabilities,
+while the RAG mechanism will retrieve relevant information from
+collected university documents before responses are generated.
 
-* Fee payments
-* Course registration
-* Result modifications
+### 4. System Testing and Evaluation
 
-Instead, it will provide guidance and direct users to the appropriate official platforms and university offices.
+Functional testing will verify that system features work as expected.
+Response accuracy will be evaluated by comparing generated answers with
+verified official UDSM information. User Acceptance Testing (UAT) with
+students will assess usability, response relevance, and overall
+satisfaction. Feedback will be analyzed to identify errors and areas for
+improvement.
 
----
+### 5. System Deployment
 
-# 5. Significance / Expected Outcomes
+Following UAT and the required improvements, the system will be deployed
+so that students can access it through a web browser.
 
-The proposed system is expected to:
+## Expected Significance
 
-1. Improve accessibility to academic and administrative information.
-2. Reduce misinformation among students.
-3. Minimize repetitive inquiries directed to university offices.
-4. Enhance the student support experience through instant responses.
-5. Provide a centralized and reliable information source available 24/7.
-6. Promote the adoption of AI technologies within university support services.
-
----
-
-# 6. Methodology
-
-The project will follow the **Agile Software Development Methodology**, allowing iterative development, continuous testing, and user feedback incorporation throughout the project lifecycle.
-
-## 6.1 Requirements Gathering
-
-* Conduct surveys using Google Forms.
-* Conduct interviews and questionnaires with students.
-* Identify frequently asked academic and administrative questions.
-* Collect official university documents and information sources.
-
-## 6.2 System Design
-
-* Design system architecture.
-* Create database schema.
-* Design user interfaces.
-* Design conversation flows.
-
-## 6.3 System Development
-
-* Develop frontend interfaces.
-* Implement backend APIs.
-* Integrate AI and Natural Language Processing capabilities.
-* Develop and populate the knowledge base.
-
-## 6.4 Testing and Evaluation
-
-* Perform functional testing.
-* Conduct usability testing with students.
-* Measure response accuracy.
-* Measure user satisfaction.
-
----
-
-# 7. Proposed System Architecture
-
-```text
-+--------------------+
-|      Students      |
-+---------+----------+
-          |
-          v
-+--------------------+
-|    Web Frontend    |
-| (HTML/CSS/JS)      |
-+---------+----------+
-          |
-          v
-+--------------------+
-|   FastAPI Backend  |
-+---------+----------+
-          |
-    +-----+-----+
-    |           |
-    v           v
-+-------+   +-----------+
-| RAG   |   |PostgreSQL |
-|Engine |   | Database  |
-+---+---+   +-----------+
-    |
-    v
-+----------------------+
-| LLM (Llama/Mistral)  |
-| DeepSeek/OpenAI API  |
-+----------------------+
-    |
-    v
-+----------------------+
-| UDSM Knowledge Base  |
-| PDFs, Regulations,   |
-| Notices, Policies    |
-+----------------------+
-```
-
----
-
-# 8. Proposed Technology Stack
-
-## Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-* Bootstrap (Optional)
-
-## Backend
-
-* Python
-* FastAPI Framework
-
-## Database
-
-* PostgreSQL
-
-## Artificial Intelligence
-
-* Llama 3
-* Mistral
-* Gemma
-* DeepSeek API
-* OpenAI API
-
-## Retrieval System
-
-* Retrieval-Augmented Generation (RAG)
-* Vector Embeddings
-* Document Retrieval Pipeline
-
----
-
-# 9. Key Features
-
-* Natural language question answering
-* Academic information support
-* Administrative information support
-* Official contact recommendations
-* Official resource linking
-* University office guidance
-* Context-aware responses
-* Knowledge base search
-* 24/7 availability
-
----
-
-# 10. Future Enhancements
-
-* Multilingual support (English and Swahili)
-* Voice-based interaction
-* Mobile application
-* Student portal integration
-* Interactive campus maps
-* Real-time university announcements
-* Personalized student recommendations
-
----
-
-# 11. Conclusion
-
-RafikiUDSM seeks to address the challenge of accessing accurate academic and administrative information at the University of Dar es Salaam by providing an AI-powered virtual assistant.
-
-Through the application of Artificial Intelligence, Natural Language Processing, and Retrieval-Augmented Generation technologies, the system will offer students a reliable, efficient, and user-friendly platform for obtaining institutional information and support services.
-
-The successful implementation of this project will contribute to improved student experiences, reduced misinformation, and modernized digital support services within the university.
+RafikiUDSM is expected to:
+
+-   Improve students' access to academic and administrative information.
+-   Reduce misinformation among students.
+-   Minimize repetitive inquiries directed to university staff.
+-   Enhance the student-support experience through timely responses
+    supported by reliable information sources.
+-   Promote the use of AI technologies in university support services.
+
+
